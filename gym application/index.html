@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEM — Hunter's Gym | Solo Leveling Workout Tracker</title>
+  <meta name="description" content="A Solo Leveling-themed gamified gym application with hunter ranking, daily quests, dungeon raids, system store, member management, and 3D holographic training tutorials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Scanline Overlay -->
+  <div class="scanline-overlay"></div>
+
+  <!-- System Notification Toast -->
+  <div id="systemNotification" class="system-notification hidden">
+    <div class="notification-content">
+      <span class="notification-icon">⚡</span>
+      <span id="notificationText"></span>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+
+  <!-- App Shell -->
+  <div class="app-container">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="system-logo">
+          <span class="logo-icon">⚔️</span>
+          <h1 class="logo-text">SYSTEM</h1>
+          <span class="logo-sub">Hunter's Gym</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-page="status" id="nav-status">
+          <span class="nav-icon">👤</span><span class="nav-text">Hunter Status</span>
+        </button>
+        <button class="nav-item" data-page="quests" id="nav-quests">
+          <span class="nav-icon">📜</span><span class="nav-text">Daily Quests</span>
+        </button>
+        <button class="nav-item" data-page="dungeons" id="nav-dungeons">
+          <span class="nav-icon">🏰</span><span class="nav-text">Gates &amp; Dungeons</span>
+        </button>
+        <button class="nav-item" data-page="store" id="nav-store">
+          <span class="nav-icon">🏪</span><span class="nav-text">System Store</span>
+        </button>
+        <button class="nav-item" data-page="members" id="nav-members">
+          <span class="nav-icon">👥</span><span class="nav-text">Gym Members</span>
+        </button>
+        <button class="nav-item" data-page="training" id="nav-training">
+          <span class="nav-icon">🎯</span><span class="nav-text">Training Deck</span>
+        </button>
+        <button class="nav-item" data-page="penalty" id="nav-penalty">
+          <span class="nav-icon">💀</span><span class="nav-text">Penalty Zone</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hunter-mini-status">
+          <div class="mini-rank" id="sidebarRank">E</div>
+          <div class="mini-info">
+            <span class="mini-name" id="sidebarName">Hunter</span>
+            <span class="mini-level" id="sidebarLevel">Lv. 1</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- STATUS PAGE -->
+      <section class="page active" id="page-status"></section>
+
+      <!-- QUESTS PAGE -->
+      <section class="page" id="page-quests"></section>
+
+      <!-- DUNGEONS PAGE -->
+      <section class="page" id="page-dungeons"></section>
+
+      <!-- STORE PAGE -->
+      <section class="page" id="page-store"></section>
+
+      <!-- MEMBERS PAGE -->
+      <section class="page" id="page-members"></section>
+
+      <!-- TRAINING PAGE -->
+      <section class="page" id="page-training"></section>
+
+      <!-- PENALTY PAGE -->
+      <section class="page" id="page-penalty"></section>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- Level Up Flash -->
+  <div class="level-up-overlay hidden" id="levelUpOverlay">
+    <div class="level-up-content">
+      <div class="level-up-flash"></div>
+      <h2 class="level-up-text">LEVEL UP!</h2>
+      <p class="level-up-detail" id="levelUpDetail"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/hunterSystem.js"></script>
+  <script src="js/gymBusiness.js"></script>
+  <script src="js/training3d.js"></script>
+</body>
+</html>
